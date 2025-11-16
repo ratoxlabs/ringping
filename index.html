@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RingPing - Stay close to the people who matter</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #696FD5, #7550A8);
+            --text-main: #121212;
+            --text-secondary: #666;
+            --bg-light: #fafafa;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a.btn-primary {
+            color: #ffffff;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .nav-links a.btn-primary:hover {
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-bottom-color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .app-preview {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .app-preview h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .contact-item {
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-main);
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            background: var(--bg-light);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-item summary {
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            padding: 0.5rem 0;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::before {
+            content: '+ ';
+            font-weight: 700;
+            margin-right: 0.5rem;
+            color: #696FD5;
+        }
+
+        .faq-item[open] summary::before {
+            content: '− ';
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-email {
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            background: var(--white);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-accordion {
+            display: inline-block;
+        }
+
+        .footer-accordion summary {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            list-style: none;
+            transition: color 0.2s;
+            user-select: none;
+        }
+
+        .footer-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .footer-accordion summary:hover {
+            color: var(--text-main);
+        }
+
+        .footer-accordion-content {
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .footer-accordion-content h4 {
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-accordion-content p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-accordion-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-accordion-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-accordion-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .nav-links li:not(:last-child) {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .footer-accordion {
+                width: 100%;
+            }
+
+            .footer-accordion-content {
+                max-width: 100%;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">RingPing</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#hero" class="btn-primary">Get Started</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>Stay close to the people who matter.</h1>
+                <p>RingPing is a call reminder and notes app that helps you remember to call loved ones and save quick notes after conversations. Never lose touch with the people who mean the most to you.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn-primary">Join the early list</a>
+                    <a href="#features" class="btn-secondary">Learn more</a>
+                </div>
+            </div>
+            <div class="app-preview">
+                <h3>Today's calls</h3>
+                <div class="contact-item">
+                    <div class="contact-avatar">M</div>
+                    <div class="contact-info">
+                        <h4>Mom</h4>
+                        <p>Call every 3 days</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-avatar">D</div>
+                    <div class="contact-info">
+                        <h4>Dad</h4>
+                        <p>Call every week</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-avatar">S</div>
+                    <div class="contact-info">
+                        <h4>Sarah</h4>
+                        <p>Call every 5 days</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <div class="section-container">
+                <h2 class="section-title">What RingPing helps you do</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📞</div>
+                        <h3>Never miss important calls</h3>
+                        <p>Get gentle reminders when it's time to reach out to the people you care about. Set your own schedule and never let too much time pass between conversations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Save quick notes after every call</h3>
+                        <p>Jot down what you talked about right after each call. Never forget important details, upcoming plans, or things you promised to follow up on.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Simple schedules that fit your life</h3>
+                        <p>Set how often you want to call each person—daily, weekly, or custom intervals. RingPing adapts to your rhythm, not the other way around.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3>Clean, clutter-free design</h3>
+                        <p>Focus on what matters. RingPing keeps things simple and beautiful, so you can spend less time managing the app and more time connecting with people.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="section-container">
+                <h2 class="section-title">How RingPing works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Add the people you want to stay in touch with</h3>
+                        <p>Start by adding contacts for the people you want to make sure you call regularly—family, close friends, or anyone you don't want to lose touch with.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Set how often you want to call them</h3>
+                        <p>Choose a calling frequency for each person. Whether it's every few days, weekly, or monthly, RingPing will remind you when it's time to reach out.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Call, then save a quick note</h3>
+                        <p>After each call, take a moment to save a note about what you discussed. This helps you remember important details and makes your next conversation even better.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="section-container">
+                <h2 class="section-title">Frequently asked questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Is RingPing free?</summary>
+                        <p>RingPing is currently in early development. We're focused on building the best experience for staying connected with loved ones. Pricing details will be shared closer to launch.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I use it for work contacts?</summary>
+                        <p>While RingPing is designed with personal relationships in mind, you can absolutely use it for any contacts you want to stay in touch with regularly, including work colleagues or professional connections.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does it store my call notes safely?</summary>
+                        <p>Yes, your privacy and data security are important to us. All your notes and contact information are stored securely and kept private. We'll share more details about our security practices as we get closer to launch.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Will you add more features?</summary>
+                        <p>We're starting with the core features that matter most—call reminders and notes. As we learn from early users, we'll consider adding features that help you stay connected in meaningful ways.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>When will RingPing be available?</summary>
+                        <p>We're working hard to bring RingPing to you soon. Join our early list to be the first to know when we launch and get early access to the app.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What platforms will RingPing support?</summary>
+                        <p>We're starting with mobile apps for iOS and Android. We want to make sure the experience is great on the devices you use most to stay connected.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="section-container">
+                <div class="contact-content">
+                    <h2 class="section-title">Need help or want to say hi?</h2>
+                    <p>We'd love to hear from you! Whether you have feedback, questions, or need support, we're here to help. Reach out anytime.</p>
+                    <a href="mailto:vijay@ratoxlabs.com" class="btn-primary">Contact support</a>
+                    <div class="contact-email">vijay@ratoxlabs.com</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">© 2025 RingPing. All rights reserved.</div>
+            <ul class="footer-links">
+                <li>
+                    <details class="footer-accordion">
+                        <summary>Privacy Policy</summary>
+                        <div class="footer-accordion-content">
+                            <h4>Privacy Policy</h4>
+                            <p><strong>Last Updated: 2025</strong></p>
+                            <p>At RingPing, we take your privacy seriously. This Privacy Policy explains how we collect, use, and protect your personal information when you use our app.</p>
+                            <p><strong>Information We Collect</strong></p>
+                            <ul>
+                                <li>Contact information you provide (names, phone numbers)</li>
+                                <li>Call notes and reminders you create</li>
+                                <li>Usage data to improve our services</li>
+                            </ul>
+                            <p><strong>How We Use Your Information</strong></p>
+                            <ul>
+                                <li>To provide and improve our call reminder services</li>
+                                <li>To send you reminders and notifications</li>
+                                <li>To analyze app usage and improve user experience</li>
+                            </ul>
+                            <p><strong>Data Security</strong></p>
+                            <p>We implement appropriate security measures to protect your personal information. Your data is stored securely and is only accessible to you.</p>
+                            <p><strong>Your Rights</strong></p>
+                            <p>You have the right to access, update, or delete your personal information at any time through the app settings.</p>
+                            <p><strong>Contact Us</strong></p>
+                            <p>If you have questions about this Privacy Policy, please contact us at vijay@ratoxlabs.com.</p>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="footer-accordion">
+                        <summary>Terms of Use</summary>
+                        <div class="footer-accordion-content">
+                            <h4>Terms of Use</h4>
+                            <p><strong>Last Updated: 2025</strong></p>
+                            <p>Welcome to RingPing. By using our app, you agree to these Terms of Use. Please read them carefully.</p>
+                            <p><strong>Acceptance of Terms</strong></p>
+                            <p>By accessing or using RingPing, you agree to be bound by these Terms of Use and all applicable laws and regulations.</p>
+                            <p><strong>Use of the Service</strong></p>
+                            <ul>
+                                <li>You must be at least 13 years old to use RingPing</li>
+                                <li>You are responsible for maintaining the confidentiality of your account</li>
+                                <li>You agree not to use the service for any unlawful purpose</li>
+                            </ul>
+                            <p><strong>User Content</strong></p>
+                            <p>You retain ownership of all content you create in RingPing, including call notes and contact information. You grant us a license to use this content to provide and improve our services.</p>
+                            <p><strong>Limitation of Liability</strong></p>
+                            <p>RingPing is provided "as is" without warranties of any kind. We are not liable for any damages arising from your use of the app.</p>
+                            <p><strong>Changes to Terms</strong></p>
+                            <p>We reserve the right to modify these terms at any time. Continued use of the app after changes constitutes acceptance of the new terms.</p>
+                            <p><strong>Contact Us</strong></p>
+                            <p>If you have questions about these Terms of Use, please contact us at vijay@ratoxlabs.com.</p>
+                        </div>
+                    </details>
+                </li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
